@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPN Proxy Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>VPN Proxy Manager</h1>
+    <button id="next-proxy">Next Proxy</button>
+    <button id="previous-proxy">Previous Proxy</button>
+    <button id="disconnect-proxy">Disconnect Proxy</button>
+    <p id="status">Status: Not Connected</p>
+    <script>
+        document.getElementById('next-proxy').addEventListener('click', () => {
+            window.api.nextProxy();
+            document.getElementById('status').innerText = 'Status: Connecting to next proxy...';
+        });
+
+        document.getElementById('previous-proxy').addEventListener('click', () => {
+            window.api.previousProxy();
+            document.getElementById('status').innerText = 'Status: Connecting to previous proxy...';
+        });
+
+        document.getElementById('disconnect-proxy').addEventListener('click', () => {
+            window.api.disconnectProxy();
+            document.getElementById('status').innerText = 'Status: Disconnected';
+        });
+    </script>
+</body>
+</html>
